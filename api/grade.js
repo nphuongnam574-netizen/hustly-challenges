@@ -1,8 +1,8 @@
-// Vercel serverless function: chấm một memo theo rubric bằng Gemini 2.5 Flash.
+// Vercel serverless function: chấm một memo theo rubric bằng Gemini 3.5 Flash Lite.
 // GET  /api/grade  -> cho trang biết máy chủ đã có khóa API chưa (không lộ khóa)
 // POST /api/grade  -> body { memo: string, rubric: [{ name, weight, desc }] }
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const MAX_MEMO = 8000;
 
 function buildPrompt(memo, rb) {
@@ -44,7 +44,7 @@ export default async function handler(req, res) {
   const key = process.env.GEMINI_API_KEY;
 
   if (req.method === 'GET') {
-    return res.status(200).json({ ready: Boolean(key), engine: `Gemini 2.5 Flash (máy chủ)` });
+    return res.status(200).json({ ready: Boolean(key), engine: `Gemini 3.5 Flash Lite (máy chủ)` });
   }
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
@@ -73,7 +73,7 @@ export default async function handler(req, res) {
     const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
     const parsed = safeJson(text.replace(/^```json\s*|\s*```$/g, ''));
     if (!parsed || !Array.isArray(parsed.criteria)) return res.status(502).json({ error: 'AI trả về sai định dạng' });
-    return res.status(200).json({ engine: 'Gemini 2.5 Flash', criteria: parsed.criteria, summary: parsed.summary || '' });
+    return res.status(200).json({ engine: 'Gemini 3.5 Flash Lite', criteria: parsed.criteria, summary: parsed.summary || '' });
   } catch (err) {
     return res.status(500).json({ error: 'Không gọi được AI' });
   }
