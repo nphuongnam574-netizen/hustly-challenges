@@ -1,0 +1,8 @@
+{
+  "name": "hustly-challenges-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prototype HACK@HUSTLY 2026: AI soạn đề, sơ khảo có trích dẫn, phản hồi cho mọi thí sinh",
+  "engines": { "node": ">=18" }
+}
